@@ -66,10 +66,10 @@ def main(base):
                 bad.append(f'{page}  {ref}  {why}')
 
     # 各工具的無障礙樣式應與母專案那份一致
-    master = ROOT / 'common' / 'a11y.css'
+    master = ROOT / 'assets' / 'a11y.css'
     for copy in sorted(ROOT.glob('apps/*/*/a11y.css')):
         if copy.read_bytes() != master.read_bytes() and b'Tocas UI' in copy.read_bytes():
-            bad.append(f'{copy.relative_to(ROOT)}  與 common/a11y.css 內容不同')
+            bad.append(f'{copy.relative_to(ROOT)}  與 assets/a11y.css 內容不同')
 
     print('\n'.join(bad) if bad else f'{len(apps)} 個工具的腳本與樣式都載得到')
     return 1 if bad else 0
