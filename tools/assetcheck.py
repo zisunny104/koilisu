@@ -71,6 +71,18 @@ def main(base):
         if copy.read_bytes() != master.read_bytes() and b'Tocas UI' in copy.read_bytes():
             bad.append(f'{copy.relative_to(ROOT)}  與 assets/a11y.css 內容不同')
 
+    # 焦點框的顏色只在 a11y.css 定義，工具自己的規則只調整位置
+    for app in apps:
+        if not (ROOT / 'apps' / app).is_dir() or not list(ROOT.glob(f'apps/{app}/*/a11y.css')):
+            continue
+        for f in sorted((ROOT / 'apps' / app).rglob('*')):
+            if f.suffix not in ('.css', '.php') or f.name == 'a11y.css' or 'vendor' in f.parts:
+                continue
+            text = f.read_text('utf-8', 'replace')
+            if 'Tocas' in (ROOT / 'apps' / app / 'view.php').read_text('utf-8', 'replace') and \
+                    re.search(r':focus-visible[^{}]*\{[^}]*outline[^;}]*(?:#1d4ed8|--ts-primary)', text):
+                bad.append(f'{f.relative_to(ROOT)}  焦點樣式另外指定了顏色')
+
     print('\n'.join(bad) if bad else f'{len(apps)} 個工具的腳本與樣式都載得到')
     return 1 if bad else 0
 

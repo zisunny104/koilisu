@@ -13,6 +13,8 @@
         integrity="sha512-nzuAF7sDvUg8SagRIjY6B5mXfwuMW/3fOU/LITsIukL7PVzfN1srR+2GSfqYr53gRkq8B2y0Sb7Z66ZRMmtxdg=="
         crossorigin="anonymous"></script>
 
+    <link rel="stylesheet" href="<?= htmlspecialchars(rtrim(str_replace('\\', '/', str_replace($_SERVER['DOCUMENT_ROOT'], '', __DIR__)), '/')) ?>/css/a11y.css">
+
     <style type="text/css">
     /* 現代 sticky footer 版面 */
     * {
