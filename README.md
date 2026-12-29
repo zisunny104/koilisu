@@ -20,6 +20,7 @@ koilisu/
 │   ├── functions.php
 │   ├── header.php
 │   └── footer.php
+├── assets/           # 可公開的共用樣式，a11y.css 為焦點框
 ├── pages/            # 靜態頁面
 │   ├── home.php
 │   └── docs.php
@@ -39,7 +40,8 @@ koilisu/
 在伺服器的專案目錄執行 `./deploy.sh`：先檢查工作目錄，再 fast-forward 更新母專案與同步各工具。語法檢查與完整測試在 commit 前或 CI 執行，部署只檢查執行環境與網站。
 
 - `./deploy.sh --set-check-url https://example.com/project` 儲存網站網址，之後部署會自動檢查 `.git/` 是否能被網頁下載
-- `./deploy.sh --check-only` 只跑這項檢查
+- 網址設好後也會用 `tools/assetcheck.py` 確認各工具的腳本與樣式載得到、`a11y.css` 內容一致
+- `./deploy.sh --check-only` 只跑上述網站檢查
 - 一般部署由母專案同步各 submodule。若要保留其他工具的 VPS 版本，可在
   提供 `deploy.sh` 的工具目錄內單獨部署；母專案下次同步時會 fast-forward 較舊版本，保留沿同一
   歷史較新的 commit；版本 diverge 或有未 commit 的檔案修改時中止。
