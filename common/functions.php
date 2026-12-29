@@ -122,7 +122,7 @@ function renderMarkdown($file_path)
     foreach ($lines as $line) {
         if (preg_match('/^```/', $line)) {
             if ($in_code) {
-                $html .= '<pre><code>' . htmlspecialchars(implode("\n", $code_lines)) . '</code></pre>' . "\n";
+                $html .= '<pre tabindex="0"><code>' . htmlspecialchars(implode("\n", $code_lines)) . '</code></pre>' . "\n";
                 $code_lines = [];
                 $in_code = false;
             } else {
@@ -197,7 +197,7 @@ function renderMarkdown($file_path)
     $flush_paragraph();
     $close_list();
     if ($in_code) {
-        $html .= '<pre><code>' . htmlspecialchars(implode("\n", $code_lines)) . '</code></pre>' . "\n";
+        $html .= '<pre tabindex="0"><code>' . htmlspecialchars(implode("\n", $code_lines)) . '</code></pre>' . "\n";
     }
 
     return $html;

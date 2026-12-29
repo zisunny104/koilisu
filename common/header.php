@@ -96,14 +96,6 @@
         color: var(--ts-gray-800);
     }
 
-    .app-card.is-archived {
-        opacity: 0.7;
-    }
-
-    .app-card.is-archived:hover {
-        opacity: 1;
-    }
-
     .tag-list {
         display: flex;
         flex-wrap: wrap;
