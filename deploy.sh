@@ -127,9 +127,28 @@ selfcheck_web() {
   esac
 }
 
+# 逐頁確認腳本與樣式載得到，細節見 tools/assetcheck.py
+selfcheck_assets() {
+  local base out
+  base="$(read_check_url)"
+  [ -n "$base" ] || return 0
+  if ! command -v python3 >/dev/null 2>&1; then
+    warn "找不到 python3，略過元件檢查"
+    return 0
+  fi
+  if out="$(python3 -I tools/assetcheck.py "$base")"; then
+    ok "$out"
+  else
+    CRIT=1
+    fail "有腳本或樣式載入失敗"
+    sed 's/^/    /' <<< "$out"
+  fi
+}
+
 run_selfcheck() {
   step "網站檢查"
   selfcheck_web
+  selfcheck_assets
 }
 
 CHECK_ONLY=0
