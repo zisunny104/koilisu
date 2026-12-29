@@ -15,12 +15,15 @@ koilisu/
 │   ├── functions.php      # 路由 / 頁面載入 / Markdown 轉換等共用函式
 │   ├── header.php         # 主殼頁面 <head>、導覽列、共用樣式
 │   └── footer.php         # 主殼頁面頁尾、深淺色主題切換
+├── assets/                # 可公開的靜態檔；common/ 對外封鎖
+│   └── a11y.css            # 鍵盤焦點框
 ├── pages/                 # 主殼頁面（套用 header/footer）
 │   ├── home.php           # 首頁（工具列表）
 │   └── docs.php            # 本文件的渲染頁面
 ├── docs/
 │   └── README.md           # 本文件
 ├── tools/                   # 檢查腳本
+│   ├── assetcheck.py        # 部署後檢查各工具的腳本、樣式與焦點樣式
 │   ├── checkall.py          # 語法檢查（root 與工具的 PHP／JS）、渲染工具首頁並檢查內嵌 JS，最後執行下列檢查
 │   ├── checktracked.py      # 檢查版本控制內沒有誤放的機密、暫存檔
 │   ├── securitycheck.php    # 路徑與 Markdown 的安全回歸測試
@@ -125,6 +128,7 @@ switch ($_APP['action']) {
 ### 共用資源
 
 - **UI 框架**：目前 5 個工具與主殼統一使用 Tocas UI 5.7.0。這是目前的實務慣例，路由層（`index.php` / `loadApp()`）本身不強制要求，工具理論上可以選用其他前端方案，只要 `view.php` 能輸出完整的 HTML 頁面即可
+- **焦點框**：各 Tocas 工具自帶一份內容相同的 `a11y.css`，工具只用 `--a11y-outline`、`--a11y-offset`、`--a11y-halo` 調整
 - **字型**：Montserrat（Google Fonts，用於主殼標題）
 - **共用函式**：`common/functions.php`（`redirect()`、`loadPage()`、`loadApp()`、`renderMarkdown()`、`getAvailableApps()`）
 - **主殼頁面模板**：`common/header.php`、`common/footer.php`，僅套用於 `pages/` 下的頁面
