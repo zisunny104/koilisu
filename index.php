@@ -1,4 +1,6 @@
 <?php
+// 動態頁面預設不快取；需要快取的回應由各工具自行覆寫。
+header('Cache-Control: no-store, no-cache, must-revalidate');
 
 // 載入共用函式
 require_once __DIR__ . '/common/functions.php';
