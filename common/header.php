@@ -233,11 +233,12 @@ $theme_class = in_array($saved_theme, ['light', 'dark'], true) ? ' is-' . $saved
     <div class="main-content">
         <?php if (!isset($hide_header) || !$hide_header): ?>
         <!-- 導覽列 -->
-        <div class="ts-content is-vertically-padded koilisu-header">
+        <header class="ts-content is-vertically-padded koilisu-header">
             <div class="ts-container">
                 <div class="ts-grid">
                     <div class="column is-fluid">
-                        <div class="ts-header is-big is-heavy" style="font-family: 'Montserrat', sans-serif;">
+                        <div class="ts-header is-big is-heavy" style="font-family: 'Montserrat', sans-serif;"
+                            <?php if (($_SERVER['REQUEST_URI'] ?? '') === '/koilisu/' || ($_SERVER['REQUEST_URI'] ?? '') === '/koilisu/index'): ?>role="heading" aria-level="1"<?php endif; ?>>
                             <a href="/koilisu/" style="color: white; text-decoration: none;">
                                 KoiLiSu 開利手
                             </a>
@@ -256,7 +257,7 @@ $theme_class = in_array($saved_theme, ['light', 'dark'], true) ? ' is-' . $saved
                     </div>
                 </div>
             </div>
-        </div>
+        </header>
         <?php endif; ?>
 
         <!-- 主要內容區 -->

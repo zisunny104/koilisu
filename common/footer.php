@@ -3,7 +3,7 @@
             </div>
 
             <!-- 頁尾 -->
-            <div id="app-footer" class="ts-content is-secondary is-vertically-padded">
+            <footer id="app-footer" class="ts-content is-secondary is-vertically-padded">
                 <div class="ts-container">
                     <div class="ts-grid">
                         <div class="column is-fluid">
@@ -47,7 +47,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </footer>
 
             <script>
 // 深淺色模式：Tocas UI 以 body 的 is-light／is-dark 切換，沒加時跟隨系統
