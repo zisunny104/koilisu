@@ -127,6 +127,22 @@ selfcheck_web() {
   esac
 }
 
+# 工具的 PHP 只能由主入口載入。拿一支只在命令列有作用的檢查腳本試，回 200 代表它被執行了。
+selfcheck_private_php() {
+  local base code
+  base="$(read_check_url)"
+  [ -n "$base" ] || return 0
+  command -v curl >/dev/null 2>&1 || return 0
+  code="$(curl -sS --max-time 8 --max-redirs 0 -o /dev/null -w '%{http_code}' "${base%/}/tools/securitycheck.php" 2>/dev/null)" || code="000"
+  case "$code" in
+    200) CRIT=1
+         fail "內部 PHP 可從網路執行  ${DIM}${base%/}/tools/securitycheck.php${RESET}"
+         echo "    ${DIM}請依 server/nginx.conf 設定${RESET}" ;;
+    403|404) ok "內部 PHP 已擋住  ${DIM}回 ${code}${RESET}" ;;
+    *) warn "內部 PHP 檢查回 ${code}，請確認檢查網址" ;;
+  esac
+}
+
 # 逐頁確認腳本與樣式載得到，細節見 tools/assetcheck.py
 selfcheck_assets() {
   local base out
@@ -148,6 +164,7 @@ selfcheck_assets() {
 run_selfcheck() {
   step "網站檢查"
   selfcheck_web
+  selfcheck_private_php
   selfcheck_assets
 }
 
