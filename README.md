@@ -35,6 +35,8 @@ koilisu/
 
 各工具以獨立儲存庫維護，並透過 Git submodule 與 KoiLiSu 串接；主專案記錄的是各工具已審閱的版本。
 
+主入口不啟動 session，也不快取動態頁面。需要 session 的工具自行呼叫 `session_start`；需要快取的回應自行設定 `Cache-Control`。
+
 ## 部署
 
 在伺服器的專案目錄執行 `./deploy.sh`：先檢查工作目錄，再 fast-forward 更新母專案與同步各工具。語法檢查與完整測試在 commit 前或 CI 執行，部署只檢查執行環境與網站。
