@@ -27,8 +27,9 @@ koilisu/
 ├── templates/        # 新增工具的範本與建立腳本
 │   └── app-template/
 ├── docs/             # 架構說明（/koilisu/docs 顯示的內容）
+├── server/           # Nginx 與 PHP-FPM 設定範本
 ├── tools/            # 檢查腳本（tools/checkall.py 等）
-├── apps/             # 各工具（gradcheck、kobeu、pitrace、hapbun、printan、khaifile、souliong）
+├── apps/             # 各工具（gradcheck、kobeu、pitrace、hapbun、printan、souliong）
 ├── .gitmodules       # submodule 設定
 └── index.php         # 主入口
 ```
@@ -39,6 +40,8 @@ koilisu/
 
 ## 部署
 
+第一次架站時依 `server/` 的範本設定 Nginx 與 PHP-FPM。部署後的網站檢查會確認 `.git/` 與內部 PHP 檔沒有對外開放。
+
 在伺服器的專案目錄執行 `./deploy.sh`：先檢查工作目錄，再 fast-forward 更新母專案與同步各工具。語法檢查與完整測試在 commit 前或 CI 執行，部署只檢查執行環境與網站。
 
 - `./deploy.sh --set-check-url https://example.com/project` 儲存網站網址，之後部署會自動檢查 `.git/` 是否能被網頁下載
@@ -48,19 +51,14 @@ koilisu/
   提供 `deploy.sh` 的工具目錄內單獨部署；母專案下次同步時會 fast-forward 較舊版本，保留沿同一
   歷史較新的 commit；版本 diverge 或有未 commit 的檔案修改時中止。
 
-KhaiFile 提供 Office 文件的 ODF 與 PDF 轉換、PDF 壓縮、改名及批次下載。
-其 PHP-FPM、LibreOffice、Ghostscript、隔離工具與清理排程由 KhaiFile 的
-部署腳本設定，母專案部署不會代為執行。相依性、資源上限及隔離驗證限制
-詳見 [KhaiFile 說明](apps/khaifile/README.md)。
-
 同步子專案時，每個工具都會列出專案版本與目前 commit，即使版本沒有變更。
 
 需要重新執行子專案的完整部署流程時：
 
 ```bash
 ./deploy.sh --deploy-apps all
-./deploy.sh --deploy-apps khaifile
-./deploy.sh --deploy-apps khaifile,printan
+./deploy.sh --deploy-apps printan
+./deploy.sh --deploy-apps printan,souliong
 ```
 
 此模式直接依序執行已登記工具的 `deploy.sh`，即使程式未更新也會執行，
